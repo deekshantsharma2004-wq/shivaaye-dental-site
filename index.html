@@ -10,13 +10,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
+    <!-- Geo coordinates below are APPROXIMATE (Mansarovar area centroid) — replace with the clinic's exact pin when confirmed. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Dentist",
       "name": "Shivaaye Dental Hospital",
       "slogan": "Smile with Confidence",
-      "telephone": "+91-89493-14325",
+      "telephone": "+91-63675-32123",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Shiv Vatika, Plot 22, Himank Path, near St. Teresa's School, Manyawas",
@@ -25,13 +26,38 @@
         "addressRegion": "Rajasthan",
         "addressCountry": "IN"
       },
+      "geo": { "@type": "GeoCoordinates", "latitude": 26.85, "longitude": 75.77 },
+      "areaServed": [
+        { "@type": "Place", "name": "Mansarovar, Jaipur" },
+        { "@type": "City", "name": "Jaipur" }
+      ],
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "10:00",
+        "closes": "20:00"
+      },
       "openingHours": "Mo-Su 10:00-20:00",
       "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "52" },
-      "founder": { "@type": "Person", "name": "Dr. Aakash Kumar Singh" }
+      "founder": { "@type": "Person", "name": "Dr. Aakash Kumar Singh" },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Dental Treatments",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Dental Check-up & Cleaning" } },
+          { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Root Canal Treatment" } },
+          { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Dental Implants" } },
+          { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Crowns & Bridges" } },
+          { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Braces & Aligners" } },
+          { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Kids Dentistry" } },
+          { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Teeth Whitening" } },
+          { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Emergency Tooth Pain Care" } }
+        ]
+      }
     }
     </script>
-    <script type="module" crossorigin src="./assets/index-B_YVphk8.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dc6YrLn2.css">
+    <script type="module" crossorigin src="./assets/index-BlNj9gfh.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BK9TGQEp.css">
   </head>
   <body>
     <div id="root"></div>

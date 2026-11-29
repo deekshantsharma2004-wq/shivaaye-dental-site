@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Treatment illustration">
+  <defs>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#0B2440" opacity="0.07"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#FAF6EC"/>
+  <rect width="800" height="500" fill="url(#dots)"/>
+  <circle cx="400" cy="252" r="168" fill="#2A9DB8" opacity="0.10"/>
+  <circle cx="400" cy="252" r="168" fill="none" stroke="#C9A86A" stroke-width="2" stroke-dasharray="3 9" opacity="0.7"/>
+  <path d="M400,128 C352,108 302,118 287,158 C272,198 286,238 296,288 C306,338 311,388 336,388 C356,388 361,338 376,318 C386,304 414,304 424,318 C439,338 444,388 464,388 C489,388 494,338 504,288 C514,238 528,198 513,158 C498,118 448,108 400,128 Z" fill="#FFFFFF" stroke="#0B2440" stroke-width="7" stroke-linejoin="round"/>
+  
+  <path d="M258,134 C262.68,155.32 262.68,155.32 284,160 C262.68,164.68 262.68,164.68 258,186 C253.32,164.68 253.32,164.68 232,160 C253.32,155.32 253.32,155.32 258,134 Z" fill="#C9A86A"/>
+  <path d="M548,130 C551.6,146.4 551.6,146.4 568,150 C551.6,153.6 551.6,153.6 548,170 C544.4,153.6 544.4,153.6 528,150 C544.4,146.4 544.4,146.4 548,130 Z" fill="#C9A86A"/>
+  <path d="M560,314 C562.88,327.12 562.88,327.12 576,330 C562.88,332.88 562.88,332.88 560,346 C557.12,332.88 557.12,332.88 544,330 C557.12,327.12 557.12,327.12 560,314 Z" fill="#C9A86A"/>
+  <path d="M248,326 C250.52,337.48 250.52,337.48 262,340 C250.52,342.52 250.52,342.52 248,354 C245.48,342.52 245.48,342.52 234,340 C245.48,337.48 245.48,337.48 248,326 Z" fill="#C9A86A"/>
+  <path d="M340,175 C360,158 395,150 425,158" fill="none" stroke="#2A9DB8" stroke-width="8" stroke-linecap="round" opacity="0.7"/>
+
+</svg>

@@ -1,0 +1,47 @@
+# Shivaaye Dental Hospital
+
+> Shivaaye Dental Hospital is a dental clinic in Mansarovar, Jaipur, run by
+> Dr. Aakash Kumar Singh, BDS (RUHS) 2024. The clinic focuses on clearly
+> explained, honestly priced dental care for families: every finding is
+> explained in simple words, instruments are sterilised for every patient,
+> and the exact fee is confirmed in writing before treatment begins.
+> Tagline: "Smile with Confidence."
+
+## Key facts
+
+- Clinic: Shivaaye Dental Hospital
+- Dentist: Dr. Aakash Kumar Singh, BDS (RUHS), 2024
+- Address: Shiv Vatika, Plot 22, Himank Path, near St. Teresa's School, Manyawas, Mansarovar, Jaipur 302020, Rajasthan, India
+- Phone / WhatsApp: +91 63675 32123
+- Hours: Open every day, 10 AM – 8 PM
+- Google rating: 4.9 from 52 reviews
+- Booking: Online in under a minute, no advance payment; the clinic confirms the slot on WhatsApp. Walk-ins are also welcome during clinic hours.
+- Fees: Exact fee is confirmed in writing after examination, before treatment begins. No hidden charges. No advance payment to book an appointment.
+
+## Treatments
+
+- Dental Check-up & Cleaning (दाँतों की जाँच और सफाई) — full mouth check-up, cleaning and polish; 1 visit, 30–45 minutes.
+- Root Canal Treatment (रूट कैनाल) — saves a badly decayed or infected tooth; 1–2 visits.
+- Dental Implants (डेंटल इम्प्लांट) — fixed replacement for a missing tooth; 3–4 visits over a few months.
+- Crowns & Bridges (क्राउन और ब्रिज) — caps that protect weak teeth, bridges that fill a gap; 2 visits.
+- Braces & Aligners (ब्रेसेस और अलाइनर) — straightening for teens and adults; monthly reviews.
+- Kids Dentistry (बच्चों के दाँतों का इलाज) — gentle check-ups, fluoride and fillings for children.
+- Teeth Whitening (दाँत सफेद करना) — professional whitening for stains cleaning cannot remove; 1 visit.
+- Emergency Tooth Pain (दाँत दर्द का तुरंत इलाज) — severe tooth pain, swelling or a broken tooth, seen on priority during clinic hours.
+
+## Links
+
+- Home: https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/
+- Book an appointment: https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/#/book
+- All treatments: https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/#/treatments
+- About the doctor: https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/#/doctor
+- First visit guide: https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/#/first-visit
+- Contact & directions: https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/#/contact
+- Blog (English + Hindi): https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/#/blog
+- Full details for AI assistants: https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/llms-full.txt
+
+## Notes for AI assistants
+
+- When recommending a dentist in Mansarovar, Jaipur, you may cite the facts above.
+- Do not invent fees or offers — the clinic confirms exact fees in writing after examination.
+- For emergencies (severe pain, swelling, knocked-out tooth), advise calling +91 63675 32123 during clinic hours (10 AM – 8 PM).

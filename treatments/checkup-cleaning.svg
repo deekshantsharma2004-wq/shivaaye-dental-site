@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Treatment illustration">
+  <defs>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#0B2440" opacity="0.07"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#FAF6EC"/>
+  <rect width="800" height="500" fill="url(#dots)"/>
+  <circle cx="400" cy="252" r="168" fill="#2A9DB8" opacity="0.10"/>
+  <circle cx="400" cy="252" r="168" fill="none" stroke="#C9A86A" stroke-width="2" stroke-dasharray="3 9" opacity="0.7"/>
+  <path d="M400,128 C352,108 302,118 287,158 C272,198 286,238 296,288 C306,338 311,388 336,388 C356,388 361,338 376,318 C386,304 414,304 424,318 C439,338 444,388 464,388 C489,388 494,338 504,288 C514,238 528,198 513,158 C498,118 448,108 400,128 Z" fill="#FFFFFF" stroke="#0B2440" stroke-width="7" stroke-linejoin="round"/>
+  
+  <circle cx="505" cy="330" r="52" fill="#FFFFFF" fill-opacity="0.55" stroke="#1E7A91" stroke-width="9"/>
+  <line x1="543" y1="368" x2="592" y2="417" stroke="#1E7A91" stroke-width="14" stroke-linecap="round"/>
+  <path d="M478,330 l20,20 l38,-40" fill="none" stroke="#1E7A91" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M268,130 C271.6,146.4 271.6,146.4 288,150 C271.6,153.6 271.6,153.6 268,170 C264.4,153.6 264.4,153.6 248,150 C264.4,146.4 264.4,146.4 268,130 Z" fill="#C9A86A"/>
+  <path d="M545,151 C547.52,162.48 547.52,162.48 559,165 C547.52,167.52 547.52,167.52 545,179 C542.48,167.52 542.48,167.52 531,165 C542.48,162.48 542.48,162.48 545,151 Z" fill="#C9A86A"/>
+
+</svg>
