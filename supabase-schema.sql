@@ -1388,3 +1388,210 @@ create policy patient_consent_insert on public.consent_forms for insert to authe
 --   verify checklist (anon read = 0 rows, anon insert bad mobile =
 --   rejected, reception cannot read expenses).
 -- =====================================================================
+
+-- =====================================================================
+-- FEATURE-TOGGLES + GAP FEATURES (2026-12-02 night round)
+-- New entities: membership_plans, memberships, instalments,
+-- aligner_cases, aligner_checkins, teleconsults, education_items.
+-- Plus: patients."schemes" (Ayushman/ESI/CGHS tags — info only,
+-- never an empanelment claim), xrays."tooth"/"xrayType" (organizer
+-- auto-tags), expenses."photoDataUrl" (bill photo).
+-- Multi-branch was SKIPPED by founder order — no branches table.
+-- SQL remains UNVERIFIED (no Postgres on the build VM) — run the
+-- runbook verify checklist on the real project before trusting it.
+-- =====================================================================
+
+alter table public.patients add column "schemes" jsonb not null default '[]'::jsonb;
+alter table public.xrays    add column "tooth"    text not null default '';
+alter table public.xrays    add column "xrayType" text not null default 'other';
+alter table public.expenses add column "photoDataUrl" text not null default '';
+
+-- membership_plans: doctor-set plans (price 0 = not yet set; the
+-- public site shows a plan only when price > 0).
+create table public.membership_plans (
+  "id"             text primary key,
+  "createdAt"      timestamptz not null default now(),
+  updated_at       timestamptz not null default now(),
+  "deletedAt"      timestamptz,
+  "name"           text not null default '',
+  "price"          numeric not null default 0 check ("price" >= 0),
+  "validityMonths" integer not null default 12 check ("validityMonths" > 0),
+  "benefits"       jsonb not null default '[]'::jsonb
+);
+create trigger membership_plans_updated before update on public.membership_plans
+  for each row execute function public.set_updated_at();
+
+-- memberships: patient enrolments. usage = [{benefit, date}],
+-- payments = [{amount, date, method}] (gaps.js shapes).
+create table public.memberships (
+  "id"           text primary key,
+  "createdAt"    timestamptz not null default now(),
+  updated_at     timestamptz not null default now(),
+  "deletedAt"    timestamptz,
+  "patientId"    text not null references public.patients ("id"),
+  "planId"       text not null references public.membership_plans ("id"),
+  "startDate"    date not null,
+  "endDate"      date not null,
+  "price"        numeric not null default 0 check ("price" >= 0),
+  "paid"         numeric not null default 0 check ("paid" >= 0),
+  "usage"        jsonb not null default '[]'::jsonb,
+  "payments"     jsonb not null default '[]'::jsonb,
+  "cancelledAt"  timestamptz,
+  "note"         text not null default ''
+);
+create index memberships_patient_idx on public.memberships ("patientId");
+create trigger memberships_updated before update on public.memberships
+  for each row execute function public.set_updated_at();
+
+-- instalments: clinic's own EMI split of a bill (not NBFC).
+-- parts = jsonb [{seq, amount, dueDate, paidAt, paidAmount, method}].
+create table public.instalments (
+  "id"          text primary key,
+  "createdAt"   timestamptz not null default now(),
+  updated_at    timestamptz not null default now(),
+  "deletedAt"   timestamptz,
+  "patientId"   text not null references public.patients ("id"),
+  "billId"      text not null default '',
+  "total"       numeric not null default 0 check ("total" >= 0),
+  "parts"       jsonb not null default '[]'::jsonb,
+  "cancelledAt" timestamptz,
+  "note"        text not null default ''
+);
+create index instalments_patient_idx on public.instalments ("patientId");
+create trigger instalments_updated before update on public.instalments
+  for each row execute function public.set_updated_at();
+
+-- aligner_cases: tray schedule. aligner_checkins: patient photos
+-- (clinical_only consent; dataUrl redacted in exports, destroyed on
+-- erasure — see backend.js erasePatient).
+create table public.aligner_cases (
+  "id"             text primary key,
+  "createdAt"      timestamptz not null default now(),
+  updated_at       timestamptz not null default now(),
+  "deletedAt"      timestamptz,
+  "patientId"      text not null references public.patients ("id"),
+  "totalTrays"     integer not null default 1 check ("totalTrays" > 0),
+  "currentTray"    integer not null default 1,
+  "daysPerTray"    integer not null default 14 check ("daysPerTray" > 0),
+  "startDate"      date not null,
+  "nextChangeDate" date,
+  "status"         text not null default 'active',
+  "note"           text not null default ''
+);
+create index aligner_cases_patient_idx on public.aligner_cases ("patientId");
+create trigger aligner_cases_updated before update on public.aligner_cases
+  for each row execute function public.set_updated_at();
+
+create table public.aligner_checkins (
+  "id"         text primary key,
+  "createdAt"  timestamptz not null default now(),
+  updated_at   timestamptz not null default now(),
+  "deletedAt"  timestamptz,
+  "caseId"     text not null references public.aligner_cases ("id"),
+  "patientId"  text not null references public.patients ("id"),
+  "date"       date not null,
+  "tray"       integer not null default 1,
+  "dataUrl"    text not null default '',
+  "consent"    text not null default 'clinical_only',
+  "note"       text not null default '',
+  "doctorNote" text not null default ''
+);
+create index aligner_checkins_case_idx on public.aligner_checkins ("caseId");
+create trigger aligner_checkins_updated before update on public.aligner_checkins
+  for each row execute function public.set_updated_at();
+
+-- teleconsults: request → doctor approves → Jitsi link queued.
+-- Feature default OFF until doctor/lawyer haan.
+create table public.teleconsults (
+  "id"              text primary key,
+  "createdAt"       timestamptz not null default now(),
+  updated_at        timestamptz not null default now(),
+  "deletedAt"       timestamptz,
+  "patientId"       text not null references public.patients ("id"),
+  "reason"          text not null default '',
+  "preferredDate"   date,
+  "preferredTime"   text not null default '',
+  "status"          text not null default 'requested',
+  "consentAt"       timestamptz,
+  "identityChecked" boolean not null default false,
+  "videoLink"       text not null default '',
+  "notes"           text not null default '',
+  "approvedAt"      timestamptz,
+  "doneAt"          timestamptz
+);
+create index teleconsults_patient_idx on public.teleconsults ("patientId");
+create trigger teleconsults_updated before update on public.teleconsults
+  for each row execute function public.set_updated_at();
+
+-- education_items: patient education library (EN + HI, optional
+-- video URL — doctor supplies real links only).
+create table public.education_items (
+  "id"        text primary key,
+  "createdAt" timestamptz not null default now(),
+  updated_at  timestamptz not null default now(),
+  "deletedAt" timestamptz,
+  "title"     text not null default '',
+  "titleHi"   text not null default '',
+  "body"      text not null default '',
+  "bodyHi"    text not null default '',
+  "videoUrl"  text not null default '',
+  "published" boolean not null default true
+);
+create trigger education_items_updated before update on public.education_items
+  for each row execute function public.set_updated_at();
+
+-- RLS: deny-by-default; staff full access; patients read (and, for
+-- check-ins/requests, insert) ONLY their own rows via JWT claim.
+alter table public.membership_plans enable row level security;
+alter table public.memberships      enable row level security;
+alter table public.instalments      enable row level security;
+alter table public.aligner_cases    enable row level security;
+alter table public.aligner_checkins enable row level security;
+alter table public.teleconsults     enable row level security;
+alter table public.education_items  enable row level security;
+
+grant select, insert, update on public.membership_plans to authenticated;
+grant select, insert, update on public.memberships      to authenticated;
+grant select, insert, update on public.instalments      to authenticated;
+grant select, insert, update on public.aligner_cases    to authenticated;
+grant select, insert, update on public.aligner_checkins to authenticated;
+grant select, insert, update on public.teleconsults     to authenticated;
+grant select, insert, update on public.education_items  to authenticated;
+
+create policy staff_mplans_all on public.membership_plans for all to authenticated
+  using ((select public.staff_role()) in ('admin', 'doctor', 'reception'))
+  with check ((select public.staff_role()) in ('admin', 'doctor', 'reception'));
+create policy staff_mships_all on public.memberships for all to authenticated
+  using ((select public.staff_role()) in ('admin', 'doctor', 'reception'))
+  with check ((select public.staff_role()) in ('admin', 'doctor', 'reception'));
+create policy patient_mships_select on public.memberships for select to authenticated
+  using ("patientId" = (select public.jwt_patient_id()));
+create policy staff_inst_all on public.instalments for all to authenticated
+  using ((select public.staff_role()) in ('admin', 'doctor', 'reception'))
+  with check ((select public.staff_role()) in ('admin', 'doctor', 'reception'));
+create policy patient_inst_select on public.instalments for select to authenticated
+  using ("patientId" = (select public.jwt_patient_id()));
+create policy staff_alc_all on public.aligner_cases for all to authenticated
+  using ((select public.staff_role()) in ('admin', 'doctor', 'reception'))
+  with check ((select public.staff_role()) in ('admin', 'doctor', 'reception'));
+create policy patient_alc_select on public.aligner_cases for select to authenticated
+  using ("patientId" = (select public.jwt_patient_id()));
+create policy staff_alk_all on public.aligner_checkins for all to authenticated
+  using ((select public.staff_role()) in ('admin', 'doctor', 'reception'))
+  with check ((select public.staff_role()) in ('admin', 'doctor', 'reception'));
+create policy patient_alk_select on public.aligner_checkins for select to authenticated
+  using ("patientId" = (select public.jwt_patient_id()));
+create policy patient_alk_insert on public.aligner_checkins for insert to authenticated
+  with check ("patientId" = (select public.jwt_patient_id()));
+create policy staff_tc_all on public.teleconsults for all to authenticated
+  using ((select public.staff_role()) in ('admin', 'doctor', 'reception'))
+  with check ((select public.staff_role()) in ('admin', 'doctor', 'reception'));
+create policy patient_tc_select on public.teleconsults for select to authenticated
+  using ("patientId" = (select public.jwt_patient_id()));
+create policy patient_tc_insert on public.teleconsults for insert to authenticated
+  with check ("patientId" = (select public.jwt_patient_id()));
+create policy staff_edu_all on public.education_items for all to authenticated
+  using ((select public.staff_role()) in ('admin', 'doctor', 'reception'))
+  with check ((select public.staff_role()) in ('admin', 'doctor', 'reception'));
+create policy patient_edu_select on public.education_items for select to authenticated
+  using ((select public.jwt_patient_id()) is not null and "published" = true);
