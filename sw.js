@@ -4,7 +4,7 @@
    revalidate for other same-origin GETs. Versioned cache: bump
    CACHE_VERSION on breaking changes; old caches are deleted on activate.
    HashRouter-safe: navigations all serve index.html, cached as './'. */
-const CACHE_VERSION = 'shivaaye-v13'
+const CACHE_VERSION = 'shivaaye-v14'
 const CORE = ['./', './index.html', './manifest.json', './logo-symbol.png', './favicon.png']
 
 self.addEventListener('install', (event) => {
