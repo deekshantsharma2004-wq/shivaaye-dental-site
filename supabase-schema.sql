@@ -634,6 +634,14 @@ alter table public.patients     add column if not exists "optOutNote"     text n
 alter table public.appointments add column if not exists "referralSource" text not null default '';
 alter table public.appointments add column if not exists "referralName"   text not null default '';
 
+-- Gap-round columns (were only in supabase-schema-catchup.sql until
+-- 2026-12-03 — kept here so this canonical file is complete;
+-- idempotent, safe to re-run on a live project):
+alter table public.patients add column if not exists "schemes"      jsonb not null default '[]'::jsonb;
+alter table public.expenses add column if not exists "photoDataUrl" text not null default '';
+alter table public.xrays    add column if not exists "tooth"        text not null default '';
+alter table public.xrays    add column if not exists "xrayType"     text not null default 'other';
+
 -- ---------------------------------------------------------------------
 -- 17j. bmw_log  (Round 3 — biomedical waste daily record, BMW Rules
 --      2016; annual Form IV by 30 June, records 5 years)
