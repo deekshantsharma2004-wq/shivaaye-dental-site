@@ -20,17 +20,17 @@
 
 ## Treatments
 
-- Dental Check-up & Cleaning (दाँतों की जाँच और सफाई) — full mouth check-up, cleaning and polish; 1 visit, 30–45 minutes.
+- Dental Check-up & Cleaning (दाँतों की जाँच और सफ़ाई) — full mouth check-up, cleaning and polish; 1 visit, 30–45 minutes.
 - Root Canal Treatment (रूट कैनाल) — saves a badly decayed or infected tooth; 1–2 visits.
 - Dental Implants (डेंटल इम्प्लांट) — fixed replacement for a missing tooth; 3–4 visits over a few months.
 - Crowns & Bridges (क्राउन और ब्रिज) — caps that protect weak teeth, bridges that fill a gap; 2 visits.
 - Braces & Aligners (ब्रेसेस और अलाइनर) — straightening for teens and adults; monthly reviews.
 - Kids Dentistry (बच्चों के दाँतों का इलाज) — gentle check-ups, fluoride and fillings for children.
-- Teeth Whitening (दाँत सफेद करना) — professional whitening for stains cleaning cannot remove; 1 visit.
+- Teeth Whitening (दाँत सफ़ेद करना) — professional whitening for stains cleaning cannot remove; 1 visit.
 - Emergency Tooth Pain (दाँत दर्द का तुरंत इलाज) — severe tooth pain, swelling or a broken tooth, seen on priority during clinic hours.
 - Tooth Extraction (दाँत निकालना) — removal of a tooth that cannot be saved; local anaesthesia, usually one visit.
 - Dentures (डेंचर) — removable replacement for missing teeth, fitted over a few visits.
-- Gum Treatment (मसूड़ों का इलाज) — deep cleaning and care for bleeding gums and loose teeth; 1–3 visits.
+- Gum Treatment (मसूड़ों का इलाज) — deep cleaning and care for bleeding gums and loose teeth; 2–3 visits.
 
 ## Links
 
@@ -39,6 +39,7 @@
 - All treatments: https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/#/treatments
 - About the doctor: https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/#/doctor
 - First visit guide: https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/#/first-visit
+- Learn about your teeth (patient guides): https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/#/education
 - Contact & directions: https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/#/contact
 - Blog (English + Hindi): https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/#/blog
 - Full details for AI assistants: https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/llms-full.txt

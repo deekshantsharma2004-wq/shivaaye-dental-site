@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://www.google.com https://maps.google.com; connect-src 'self' https://*.supabase.co; base-uri 'self'; form-action 'self'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://www.google.com https://maps.google.com; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png" />
     <link rel="icon" type="image/png" href="./favicon.png" />
@@ -14,16 +14,25 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Shivaaye Dental" />
     <link rel="canonical" href="https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Shivaaye Dental Hospital — Dentist in Mansarovar, Jaipur</title>
-    <meta name="description" content="Shivaaye Dental Hospital, Mansarovar, Jaipur. Dr. Aakash Kumar Singh, BDS (RUHS). Check-up, root canal, implants, braces and more. Book online — no advance payment. Open 10 AM – 8 PM." />
+    <meta name="description" content="Shivaaye Dental Hospital, Mansarovar, Jaipur. Dr. Aakash Kumar Singh, BDS (RUHS). Check-up, root canal, implants, braces. Book online — no advance payment." />
     <meta name="theme-color" content="#0B2440" />
     <meta property="og:title" content="Shivaaye Dental Hospital — Dentist in Mansarovar, Jaipur" />
-    <meta property="og:description" content="Shivaaye Dental Hospital, Mansarovar, Jaipur. Dr. Aakash Kumar Singh, BDS (RUHS). Check-up, root canal, implants, braces and more. Book online — no advance payment. Open 10 AM – 8 PM." />
+    <meta property="og:description" content="Shivaaye Dental Hospital, Mansarovar, Jaipur. Dr. Aakash Kumar Singh, BDS (RUHS). Check-up, root canal, implants, braces. Book online — no advance payment." />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Shivaaye Dental Hospital" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:url" content="https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/" />
     <meta property="og:image" content="https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/og-share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Shivaaye Dental Hospital — Dentist in Mansarovar, Jaipur" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shivaaye Dental Hospital — Dentist in Mansarovar, Jaipur" />
+    <meta name="twitter:description" content="Shivaaye Dental Hospital, Mansarovar, Jaipur. Dr. Aakash Kumar Singh, BDS (RUHS). Check-up, root canal, implants, braces. Book online — no advance payment." />
+    <meta name="twitter:image" content="https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/og-share.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet" />
@@ -32,9 +41,11 @@
     {
       "@context": "https://schema.org",
       "@type": "Dentist",
+      "@id": "https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/#dentist",
       "name": "Shivaaye Dental Hospital",
       "slogan": "Smile with Confidence",
       "url": "https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/",
+      "logo": "https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/logo-full.png",
       "image": "https://deekshantsharma2004-wq.github.io/shivaaye-dental-site/logo-symbol.png",
       "sameAs": ["https://www.instagram.com/shivaaye.dental.hospital/"],
       "telephone": "+91-63675-32123",
@@ -69,13 +80,19 @@
           { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Braces & Aligners" } },
           { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Kids Dentistry" } },
           { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Teeth Whitening" } },
-          { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Emergency Tooth Pain Care" } }
+          { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Emergency Tooth Pain Care" } },
+          { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Tooth Extraction" } },
+          { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Dentures" } },
+          { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Gum Treatment" } }
         ]
       }
     }
     </script>
-    <script type="module" crossorigin src="./assets/index-Cp2iCmhf.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BeKtn97P.css">
+    <script type="module" crossorigin src="./assets/index-BpC-APEi.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-Cu16e3Vp.js">
+    <link rel="modulepreload" crossorigin href="./assets/bookings-C57JRD3D.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DIjbDsRE.css">
   </head>
   <body>
     <div id="root"></div>

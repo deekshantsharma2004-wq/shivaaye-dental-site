@@ -26,6 +26,14 @@
 --    'BK-XXXX-YYYY'), "createdAt" timestamptz, "deletedAt" timestamptz
 --    (soft delete — medical records are never hard-deleted), plus a
 --    server-managed updated_at + trigger (client never sends it).
+-- 2b. "patientId" columns are plain text WITHOUT a foreign key
+--    (data-integrity audit 2026-12-03): DPDP erasure in backend.js
+--    deliberately relinks a patient's rows to a one-way hash id
+--    (hashId) so the clinical/financial skeleton survives with no
+--    link back to the person. An FK to patients(id) would reject
+--    every erasure push (HTTP 400) and the server copy would never
+--    be erased. Referential integrity for patientId is enforced by
+--    the app data layer instead; indexes on "patientId" remain.
 -- 3. Dates the app stores as 'YYYY-MM-DD' keys are `date` columns;
 --    full timestamps are timestamptz; nested app objects (teeth chart,
 --    plan items, bill entries, Rx items, risk flags) are jsonb.
@@ -107,7 +115,7 @@ create table public.appointments (
   "mobile"           text not null default '',
   "age"              text not null default '',
   "durationMins"     integer not null default 30 check ("durationMins" > 0),
-  "patientId"        text references public.patients ("id"),
+  "patientId"        text,
   "source"           text not null default '',
   "portalRequest"    text not null default '',
   "portalRequestAt"  timestamptz,
@@ -130,7 +138,7 @@ create table public.treatment_plans (
   "createdAt"     timestamptz not null default now(),
   updated_at      timestamptz not null default now(),
   "deletedAt"     timestamptz,
-  "patientId"     text not null references public.patients ("id"),
+  "patientId"     text not null,
   "title"         text not null default '',
   "items"         jsonb not null default '[]'::jsonb,
   "totalEstimate" numeric not null default 0,
@@ -151,7 +159,7 @@ create table public.treatments_done (
   "createdAt"  timestamptz not null default now(),
   updated_at   timestamptz not null default now(),
   "deletedAt"  timestamptz,
-  "patientId"  text not null references public.patients ("id"),
+  "patientId"  text not null,
   "date"       date not null,
   "treatment"  text not null default '',
   "tooth"      text not null default '',
@@ -171,7 +179,7 @@ create table public.payments (
   "createdAt"  timestamptz not null default now(),
   updated_at   timestamptz not null default now(),
   "deletedAt"  timestamptz,
-  "patientId"  text not null references public.patients ("id"),
+  "patientId"  text not null,
   "date"       date not null,
   "desc"       text not null default '',
   "total"      numeric not null default 0 check ("total" >= 0),
@@ -199,7 +207,7 @@ create table public.lab_cases (
   "createdAt"    timestamptz not null default now(),
   updated_at     timestamptz not null default now(),
   "deletedAt"    timestamptz,
-  "patientId"    text not null references public.patients ("id"),
+  "patientId"    text not null,
   "work"         text not null default '',
   "shade"        text not null default '',
   "labName"      text not null default '',
@@ -248,7 +256,7 @@ create table public.prescriptions (
   "createdAt" timestamptz not null default now(),
   updated_at  timestamptz not null default now(),
   "deletedAt" timestamptz,
-  "patientId" text not null references public.patients ("id"),
+  "patientId" text not null,
   "date"      date not null,
   "items"     jsonb not null default '[]'::jsonb,
   "notes"     text not null default '',
@@ -273,7 +281,7 @@ create table public.xrays (
   "createdAt"   timestamptz not null default now(),
   updated_at    timestamptz not null default now(),
   "deletedAt"   timestamptz,
-  "patientId"   text not null references public.patients ("id"),
+  "patientId"   text not null,
   "date"        date not null,
   "label"       text not null default '',
   "mime"        text not null default '',
@@ -295,7 +303,7 @@ create table public.consent_forms (
   "createdAt" timestamptz not null default now(),
   updated_at  timestamptz not null default now(),
   "deletedAt" timestamptz,
-  "patientId" text not null references public.patients ("id"),
+  "patientId" text not null,
   "type"      text not null default '',
   "planId"    text not null default '',
   "treatment" text not null default '',
@@ -404,7 +412,7 @@ create table public.intake_forms (
   "createdAt" timestamptz not null default now(),
   updated_at  timestamptz not null default now(),
   "deletedAt" timestamptz,
-  "patientId" text not null references public.patients ("id"),
+  "patientId" text not null,
   "date"      date not null,
   "medical"   text not null default '',
   "allergy"   text not null default '',
@@ -525,7 +533,7 @@ create table public.packages (
   "createdAt"     timestamptz not null default now(),
   updated_at      timestamptz not null default now(),
   "deletedAt"     timestamptz,
-  "patientId"     text not null references public.patients ("id"),
+  "patientId"     text not null,
   "name"          text not null default '',
   "totalSessions" integer not null default 0,
   "price"         numeric not null default 0,
@@ -1428,7 +1436,7 @@ create table public.memberships (
   "createdAt"    timestamptz not null default now(),
   updated_at     timestamptz not null default now(),
   "deletedAt"    timestamptz,
-  "patientId"    text not null references public.patients ("id"),
+  "patientId"    text not null,
   "planId"       text not null references public.membership_plans ("id"),
   "startDate"    date not null,
   "endDate"      date not null,
@@ -1450,7 +1458,7 @@ create table public.instalments (
   "createdAt"   timestamptz not null default now(),
   updated_at    timestamptz not null default now(),
   "deletedAt"   timestamptz,
-  "patientId"   text not null references public.patients ("id"),
+  "patientId"   text not null,
   "billId"      text not null default '',
   "total"       numeric not null default 0 check ("total" >= 0),
   "parts"       jsonb not null default '[]'::jsonb,
@@ -1469,7 +1477,7 @@ create table public.aligner_cases (
   "createdAt"      timestamptz not null default now(),
   updated_at       timestamptz not null default now(),
   "deletedAt"      timestamptz,
-  "patientId"      text not null references public.patients ("id"),
+  "patientId"      text not null,
   "totalTrays"     integer not null default 1 check ("totalTrays" > 0),
   "currentTray"    integer not null default 1,
   "daysPerTray"    integer not null default 14 check ("daysPerTray" > 0),
@@ -1488,7 +1496,7 @@ create table public.aligner_checkins (
   updated_at   timestamptz not null default now(),
   "deletedAt"  timestamptz,
   "caseId"     text not null references public.aligner_cases ("id"),
-  "patientId"  text not null references public.patients ("id"),
+  "patientId"  text not null,
   "date"       date not null,
   "tray"       integer not null default 1,
   "dataUrl"    text not null default '',
@@ -1507,7 +1515,7 @@ create table public.teleconsults (
   "createdAt"       timestamptz not null default now(),
   updated_at        timestamptz not null default now(),
   "deletedAt"       timestamptz,
-  "patientId"       text not null references public.patients ("id"),
+  "patientId"       text not null,
   "reason"          text not null default '',
   "preferredDate"   date,
   "preferredTime"   text not null default '',
@@ -1595,3 +1603,54 @@ create policy staff_edu_all on public.education_items for all to authenticated
   with check ((select public.staff_role()) in ('admin', 'doctor', 'reception'));
 create policy patient_edu_select on public.education_items for select to authenticated
   using ((select public.jwt_patient_id()) is not null and "published" = true);
+
+-- ---------------------------------------------------------------------
+-- FORCE RLS (security audit 2026-12-03): ENABLE alone lets the table
+-- owner bypass policies. FORCE closes that too — PostgREST roles
+-- (anon/authenticated) are unaffected, service_role still bypasses
+-- by design for dashboard/maintenance work.
+alter table public.aligner_cases force row level security;
+alter table public.aligner_checkins force row level security;
+alter table public.appointments force row level security;
+alter table public.attendance force row level security;
+alter table public.audit_log force row level security;
+alter table public.bmw_log force row level security;
+alter table public.bot_conversations force row level security;
+alter table public.broadcasts force row level security;
+alter table public.care_cards force row level security;
+alter table public.consent_forms force row level security;
+alter table public.daily_checklist force row level security;
+alter table public.education_items force row level security;
+alter table public.equipment force row level security;
+alter table public.equipment_faults force row level security;
+alter table public.expenses force row level security;
+alter table public.gbp_checks force row level security;
+alter table public.instalments force row level security;
+alter table public.intake_forms force row level security;
+alter table public.inventory force row level security;
+alter table public.lab_cases force row level security;
+alter table public.lab_messages force row level security;
+alter table public.licences force row level security;
+alter table public.membership_plans force row level security;
+alter table public.memberships force row level security;
+alter table public.message_queue force row level security;
+alter table public.missed_calls force row level security;
+alter table public.packages force row level security;
+alter table public.patient_photos force row level security;
+alter table public.patients force row level security;
+alter table public.payments force row level security;
+alter table public.perio_charts force row level security;
+alter table public.prescriptions force row level security;
+alter table public.profiles force row level security;
+alter table public.roster force row level security;
+alter table public.rx_interactions force row level security;
+alter table public.site_settings force row level security;
+alter table public.social_posts force row level security;
+alter table public.staff force row level security;
+alter table public.sterilization_log force row level security;
+alter table public.symptom_guides force row level security;
+alter table public.teleconsults force row level security;
+alter table public.treatment_plans force row level security;
+alter table public.treatments_done force row level security;
+alter table public.waitlist force row level security;
+alter table public.xrays force row level security;

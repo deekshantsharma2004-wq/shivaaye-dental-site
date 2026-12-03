@@ -4,7 +4,7 @@
    revalidate for other same-origin GETs. Versioned cache: bump
    CACHE_VERSION on breaking changes; old caches are deleted on activate.
    HashRouter-safe: navigations all serve index.html, cached as './'. */
-const CACHE_VERSION = 'shivaaye-v24'
+const CACHE_VERSION = 'shivaaye-v25'
 const CORE = ['./', './index.html', './manifest.json', './logo-symbol.png', './favicon.png']
 
 self.addEventListener('install', (event) => {
@@ -33,8 +33,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          const copy = res.clone()
-          caches.open(CACHE_VERSION).then((cache) => cache.put('./index.html', copy))
+          if (res.ok) {
+            const copy = res.clone()
+            caches.open(CACHE_VERSION).then((cache) => cache.put('./index.html', copy))
+          }
           return res
         })
         .catch(() => caches.match('./index.html'))
@@ -42,8 +44,9 @@ self.addEventListener('fetch', (event) => {
     return
   }
 
-  // Hashed build assets + images: cache-first (they never change in place).
-  if (url.pathname.includes('/assets/') || /\.(png|jpe?g|webp|svg|ico)$/i.test(url.pathname)) {
+  // Hashed build assets: cache-first (the hash in the name means the
+  // file never changes in place).
+  if (url.pathname.includes('/assets/')) {
     event.respondWith(
       caches.match(request).then(
         (hit) =>
@@ -56,6 +59,27 @@ self.addEventListener('fetch', (event) => {
             return res
           })
       )
+    )
+    return
+  }
+
+  // Images have stable names (doctor-hero.jpg etc.) and CAN be replaced
+  // in place, so cache-first would serve a stale photo forever.
+  // Stale-while-revalidate: instant from cache, refreshed in background.
+  if (/\.(png|jpe?g|webp|svg|ico)$/i.test(url.pathname)) {
+    event.respondWith(
+      caches.match(request).then((hit) => {
+        const network = fetch(request)
+          .then((res) => {
+            if (res.ok) {
+              const copy = res.clone()
+              caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy))
+            }
+            return res
+          })
+          .catch(() => hit)
+        return hit || network
+      })
     )
     return
   }
