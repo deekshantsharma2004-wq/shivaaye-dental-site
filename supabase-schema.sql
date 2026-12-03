@@ -1654,3 +1654,9 @@ alter table public.treatment_plans force row level security;
 alter table public.treatments_done force row level security;
 alter table public.waitlist force row level security;
 alter table public.xrays force row level security;
+
+-- Tell PostgREST to reload its schema cache so the new tables are
+-- visible to the Data API immediately (belt-and-braces: Supabase
+-- also watches DDL, but a stale cache after a big paste is a known
+-- cause of "table not found" right after setup). Added 2026-12-03.
+notify pgrst, 'reload schema';
