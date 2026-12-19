@@ -91,27 +91,9 @@
       }
     }
     </script>
-    <script>
-      // MED-4: Sunday-closed toggle (Admin Settings, localStorage
-      // shivaaye_settings_v3) schema par bhi laagu — ON ho to
-      // Sunday openingHours se hat jata hai. Static schema default
-      // open-7-days hai (doctor-confirm gate); toggle ON karke
-      // deploy karne par crawler ko bhi yahi milega us device par
-      // jahan settings sync hain.
-      try {
-        var st = JSON.parse(localStorage.getItem('shivaaye_settings_v3') || '{}')
-        if (Array.isArray(st.closedWeekdays) && st.closedWeekdays.indexOf(0) !== -1) {
-          var el = document.querySelector('script[type="application/ld+json"]')
-          var data = JSON.parse(el.textContent)
-          data.openingHoursSpecification.dayOfWeek =
-            data.openingHoursSpecification.dayOfWeek.filter(function (d) { return d !== 'Sunday' })
-          data.openingHours = 'Mo-Sa 10:00-20:00'
-          el.textContent = JSON.stringify(data)
-        }
-      } catch (e) { /* schema default rehta hai */ }
-    </script>
-    <script type="module" crossorigin src="./assets/index-Bx-yZfs8.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-1bW9OuhS.css">
+    <script src="./schema-sunday.js"></script>
+    <script type="module" crossorigin src="./assets/index-30F2oN1p.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C0z8Xu9L.css">
   </head>
   <body>
     <div id="root"></div>
